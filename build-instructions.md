@@ -202,7 +202,7 @@ Build the Recurring section from Q4 answers — one row per task, IDs R01, R02, 
 
 ### FILE: ideas.md
 
-Derive one open question or seed idea about the project from Q5's description. Write it as a bullet under the project's short-ID.
+Derive one open question or seed idea about the project from Q5's description. Write it as a bullet under the project's short-ID. If Q5 was skipped, use `example idea` as the bullet.
 
 ```markdown
 # Ideas
