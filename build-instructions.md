@@ -48,7 +48,7 @@ Name your first project and describe it in one sentence. Use lowercase-hyphenate
 **Q6 — Short-ID prefix**
 What 2–5 letter prefix for that project? Used to tag ideas and tasks.
 - Example: `port`, `site`, `docs`, `blog`
-- Skip if Q5 was skipped.
+- Skip if Q5 was skipped — the example project will use `example` as its short-ID.
 
 **Q7 — Name or handle**
 What's your name or handle? Used to personalize the system.
