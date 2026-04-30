@@ -43,10 +43,12 @@ List 2–4 recurring tasks and how often they repeat.
 **Q5 — First project**
 Name your first project and describe it in one sentence. Use lowercase-hyphenated format.
 - Example: `portfolio-site — Redesign and rebuild my personal website.`
+- If you don't have a first project yet, say "skip" — the task system will be set up without a project folder, and you can add projects later.
 
 **Q6 — Short-ID prefix**
 What 2–5 letter prefix for that project? Used to tag ideas and tasks.
 - Example: `port`, `site`, `docs`, `blog`
+- Skip if Q5 was skipped.
 
 **Q7 — Name or handle**
 What's your name or handle? Used to personalize the system.
@@ -64,17 +66,21 @@ After collecting answers, confirm back to the user:
 > - **Energy pattern:** [brief summary of Q2]
 > - **Session start:** [Q3]
 > - **Recurring tasks:** [N from Q4]
-> - **First project:** [Q5 name] (`[Q6]`)
+> - **First project:** [Q5 name] (`[Q6]`) — or "None" if Q5 was skipped
 >
-> I'll create 16 files across TaskOS and ProjectOS. Ready?"
+> I'll create 14 files in `[current directory]`. Is that correct?"
 
-Wait for confirmation before writing anything.
+Wait for confirmation before writing anything. If the user corrects the directory, use the path they provide.
 
 ---
 
 ## Step 3: Create All Files
 
-Replace every `{{PLACEHOLDER}}` with the user's answers. Parse Q4 into individual recurring task rows. Name the first project folder and files using Q5's project name.
+If no working directory is established, ask the user where to create the files before proceeding.
+
+Fill in every `[bracket]` marker in the templates below with the corresponding answer from Step 1. Parse Q4 into individual recurring task rows. Name the first project folder and files using Q5's project name.
+
+**If Q5 was skipped:** Leave PROJECTS.md `## Active` section empty, do not create a project folder, and skip the three project child file sections at the end of this spec. Total files created will be 11.
 
 ---
 
@@ -134,7 +140,7 @@ Replace every `{{PLACEHOLDER}}` with the user's answers. Parse Q4 into individua
 
 ### FILE: TASKS.md
 
-Build the Recurring section from Q4 answers, one row per task. Assign IDs R01, R02, etc. Set Next R-ID to the next number after the last one created.
+Build the Recurring section from Q4 answers — one row per task, IDs R01, R02, etc. Infer Energy level from the task type. Leave Last Done blank. Set Next R-ID to one above the last ID used.
 
 ```markdown
 # Task Board
@@ -170,7 +176,6 @@ Build the Recurring section from Q4 answers, one row per task. Assign IDs R01, R
 
 | ID | Task | Cadence | Last Done | Energy | Notes |
 |----|------|---------|-----------|--------|-------|
-[Insert one row per Q4 answer. Infer Energy level from task type. Leave Last Done blank.]
 
 ---
 
@@ -197,20 +202,24 @@ Build the Recurring section from Q4 answers, one row per task. Assign IDs R01, R
 
 ### FILE: ideas.md
 
+Derive one open question or seed idea about the project from Q5's description. Write it as a bullet under the project's short-ID.
+
 ```markdown
 # Ideas
 
 ## Short-Ids
 [Q6]
 
-- [one open question or early idea about Q5 project]
+- [open question about Q5 project derived from its description]
 ```
 
 ---
 
 ### FILE: TaskOS/CONTEXT.md
 
-```markdown
+The FOCUS.md Format section inside this template uses ``` fences — the outer template uses ~~~ to prevent nesting conflicts.
+
+~~~markdown
 # TaskOS — Context
 
 TaskOS is the daily task management and focus system. Claude manages all files in this directory.
@@ -313,7 +322,7 @@ Typical session start: [Q3].
 - **High** — Requires creativity or decisions
 - **Med** — Structured output with clear direction
 - **Low** — Admin, routine, light reading, logistics
-```
+~~~
 
 ---
 
@@ -459,22 +468,115 @@ TaskOS unified work query reads only the `## Active` section from PROJECTS.md. D
 
 ### FILE: ProjectOS/_rules/schemas.md
 
-Copy `ProjectOS/_rules/schemas.md` from the TaskSystem repo verbatim — no changes needed.
+This file contains nested code blocks — the outer template uses ~~~ to prevent nesting conflicts.
+
+~~~markdown
+# ProjectOS — Schemas
+
+Read this file before creating or writing to any project child file (`[project]-ideas.md`, `[project]-tasks.md`, `[project]-resources.md`).
+
+---
+
+## [project]-ideas.md
+
+```
+# [project] Ideas
+
+- single idea
+
+category
+- grouped idea 1
+- grouped idea 2
+```
+
+Idea groups use a plain-text label on its own line (no `#`, no markdown heading) followed by a bullet list.
+
+---
+
+## [project]-tasks.md
+
+```
+# [project] Tasks
+
+| ID | Task | Energy | Priority | Status | Notes |
+|----|------|--------|----------|--------|-------|
+| proj-01 | task description | Low | P2 | Open | — |
+```
+
+Energy: High / Med / Low. Priority: P1 / P2 / P3. Status: Open / Done.
+Task IDs use scoped prefix: `[short-id]-01`, `[short-id]-02`, etc., incrementing.
+
+---
+
+## [project]-resources.md
+
+```
+# [project] Resources
+
+| Title | Description | Path |
+|-------|-------------|------|
+| Label | What it is | url or file path |
+```
+~~~
 
 ---
 
 ### FILE: ProjectOS/_rules/ideas-processing.md
 
-Copy `ProjectOS/_rules/ideas-processing.md` from the TaskSystem repo verbatim — no changes needed.
+```markdown
+# Ideas Processing Rules
+
+Run these rules when the user says "process ideas."
+
+Source file: `ideas.md` at the root of your TaskSystem directory.
+
+---
+
+## Entry Types
+
+| Entry format | Action |
+|-------------|--------|
+| Loose bullet with no `#short-id` tag | Skip — leave in place |
+| Single bullet tagged `#short-id` | Append to `[project]-ideas.md` |
+| `#short-id` block (multiple bullets) | Append each bullet to that project's ideas file |
+| Category + `#short-id` block | Append as grouped entry with category label preserved |
+| `[short-id]-[category]` compound tag | Create new row in PROJECTS.md ## Seed and add to ## Short-Ids |
+| `## Project-name` header with bullets | Seed new project at Seed stage, create `[project]-ideas.md` |
+| `## Project-name` header, no bullets | Create Idea stage row in PROJECTS.md only (no directory) |
+| `## Project-name` already exists | Abort with message: "project already exists — use tagged bullets instead" |
+
+---
+
+## Short-Ids Section
+
+- Maintained by Claude at the top of `ideas.md`.
+- Auto-updated when projects are created or removed.
+- Read-only for the user — Claude manages this list.
+
+---
+
+## Naming
+
+- Project names are lowercase-hyphenated: `my-project`
+- Format in PROJECTS.md: `my-project — brief description`
+
+---
+
+## After Processing
+
+Report what was routed where. Leave untagged loose bullets in place — they are not ready to be assigned yet.
+```
 
 ---
 
 ### FILE: ProjectOS/[Q5-project-name]/[Q5-project-name]-ideas.md
 
+Derive one open question about this project from Q5's description.
+
 ```markdown
 # [project name] Ideas
 
-- [derive one open question about this project from Q5 description]
+- [open question derived from Q5 description]
 ```
 
 ---
