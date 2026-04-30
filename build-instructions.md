@@ -80,7 +80,7 @@ If no working directory is established, ask the user where to create the files b
 
 Fill in every `[bracket]` marker in the templates below with the corresponding answer from Step 1. Parse Q4 into individual recurring task rows. Name the first project folder and files using Q5's project name.
 
-**If Q5 was skipped:** Leave PROJECTS.md `## Active` section empty, do not create a project folder, and skip the three project child file sections at the end of this spec. Total files created will be 11.
+**If Q5 was skipped:** Use `example-project` as the project name and `example` as the short-ID for all project files and folders. Proceed with all 14 files as normal.
 
 ---
 
