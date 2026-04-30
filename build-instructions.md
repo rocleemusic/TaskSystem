@@ -80,7 +80,7 @@ If no working directory is established, ask the user where to create the files b
 
 Fill in every `[bracket]` marker in the templates below with the corresponding answer from Step 1. Parse Q4 into individual recurring task rows. Name the first project folder and files using Q5's project name.
 
-**If Q5 was skipped:** Use `example-project` as the project name and `example` as the short-ID for all project files and folders. Proceed with all 14 files as normal.
+**If Q5 was skipped:** Use `example-project` as the project name, `example` as the short-ID, and `example project` as the description for all project files and folders. Proceed with all 14 files as normal.
 
 ---
 
@@ -146,7 +146,7 @@ Build the Recurring section from Q4 answers — one row per task, IDs R01, R02, 
 # Task Board
 *Managed by Claude. Last updated: [today's date].*
 *To add a task: tell Claude in chat. To update: report what changed. Never edit this file directly.*
-*Next ID: T02 · Next R-ID: R[N+1]*
+*Next ID: T02 · Next R-ID: [next R-ID]*
 
 ---
 
@@ -605,8 +605,6 @@ Derive one open question about this project from Q5's description.
 ---
 
 ## Step 4: Finalize
-
-After all files are written, tell the user:
 
 If Q5 was answered, tell the user:
 
