@@ -43,7 +43,7 @@ List 2–4 recurring tasks and how often they repeat.
 **Q5 — First project**
 Name your first project and describe it in one sentence. Use lowercase-hyphenated format.
 - Example: `portfolio-site — Redesign and rebuild my personal website.`
-- If you don't have a first project yet, say "skip" — the task system will be set up without a project folder, and you can add projects later.
+- If you don't have a first project yet, say "skip" — I'll create an example project to show the structure, and you can replace it when ready.
 
 **Q6 — Short-ID prefix**
 What 2–5 letter prefix for that project? Used to tag ideas and tasks.
