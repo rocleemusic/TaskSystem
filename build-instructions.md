@@ -66,7 +66,7 @@ After collecting answers, confirm back to the user:
 > - **Energy pattern:** [brief summary of Q2]
 > - **Session start:** [Q3]
 > - **Recurring tasks:** [N from Q4]
-> - **First project:** [Q5 name] (`[Q6]`) — or "None" if Q5 was skipped
+> - **First project:** [Q5 name] (`[Q6]`) — or `example-project` (`example`) if Q5 was skipped
 >
 > I'll create 14 files in `[current directory]`. Is that correct?"
 
