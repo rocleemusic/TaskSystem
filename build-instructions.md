@@ -608,6 +608,8 @@ Derive one open question about this project from Q5's description.
 
 After all files are written, tell the user:
 
+If Q5 was answered, tell the user:
+
 > "[Q7], your TaskSystem is live.
 >
 > - **'give me today'** — get your focus list (I'll ask your energy level)
@@ -615,5 +617,17 @@ After all files are written, tell the user:
 > - **'process ideas'** — route anything in ideas.md to your projects
 >
 > You have [N] recurring tasks and one active project: [Q5 name].
+>
+> Type 'give me today' to start."
+
+If Q5 was skipped, tell the user:
+
+> "[Q7], your TaskSystem is live.
+>
+> - **'give me today'** — get your focus list (I'll ask your energy level)
+> - **'add task: [description]'** — add something to the board
+> - **'seed project [name]'** — add your first real project when ready
+>
+> You have [N] recurring tasks. I've set up example-project as a placeholder to show the structure — replace it with your first real project when ready.
 >
 > Type 'give me today' to start."
