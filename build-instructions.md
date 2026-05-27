@@ -629,3 +629,11 @@ If Q5 was skipped, tell the user:
 > You have [N] recurring tasks. I've set up example-project as a placeholder to show the structure — replace it with your first real project when ready.
 >
 > Type 'give me today' to start."
+
+---
+
+## Step 5: Optional — Add OrchestratorOS
+
+When the base system isn't enough — when high-level tracks keep getting dropped because daily task management has no concept of energy windows or 6-month horizons — add OrchestratorOS as a strategic layer on top.
+
+See `OrchestratorOS/spec.md` for the full build spec. Trigger: `start orchestrator`.
