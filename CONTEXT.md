@@ -30,6 +30,7 @@
 | Say this | What happens |
 |----------|-------------|
 | `give me today` / `what's my focus` | Generate FOCUS.md — Claude asks energy level if unknown |
+| `start orchestrator` | Load OrchestratorOS — reads tracks, work-log, and surfaces focus for the week |
 | `refresh focus` | Regenerate FOCUS.md mid-session |
 | `[task ID] done` / `[task] complete` | Claude archives the task |
 | `add task: [description]` | Claude adds task to TASKS.md |
