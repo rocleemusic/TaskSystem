@@ -10,6 +10,7 @@
 | Tasks, today's focus, energy, prioritization | /TaskOS | CONTEXT.md |
 | Projects, ideas, project lifecycle | /ProjectOS | CONTEXT.md |
 | "process ideas" | /ProjectOS | _rules/ideas-processing.md |
+| 6-month planning, strategic direction, what matters this month | /OrchestratorOS | CONTEXT.md |
 
 ---
 
